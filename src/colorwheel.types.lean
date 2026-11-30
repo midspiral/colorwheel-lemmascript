@@ -20,12 +20,12 @@ inductive Mood where
 deriving Repr, Inhabited, DecidableEq
 
 inductive Harmony where
-  | Custom : Harmony
   | Complementary : Harmony
   | Triadic : Harmony
   | Analogous : Harmony
   | SplitComplement : Harmony
   | Square : Harmony
+  | Custom : Harmony
 deriving Repr, Inhabited, DecidableEq
 
 structure ContrastPair where

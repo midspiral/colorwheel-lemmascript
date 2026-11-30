@@ -22,7 +22,7 @@ datatype Color = Color(h: int, s: int, l: int)
 
 datatype Mood = Vibrant | SoftMuted | Pastel | DeepJewel | Earth | Neon | Custom
 
-datatype Harmony = Custom | Complementary | Triadic | Analogous | SplitComplement | Square
+datatype Harmony = Complementary | Triadic | Analogous | SplitComplement | Square | Custom
 
 datatype ContrastPair = ContrastPair(fg: int, bg: int)
 
