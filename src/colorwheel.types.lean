@@ -126,7 +126,7 @@ def randomInRange (seed : Int) (min : Int) (max : Int) : Int :=
   if min = max then
     min
   else
-    min + seed * (max - min) / 100
+    min + seed * ((max : Int) - (min : Int)) / 100
 
 def goldenSLForMood (mood : Mood) (colorIndex : Int) (seedS : Int) (seedL : Int) : SLPair :=
   let bounds := moodBoundsOf mood
@@ -148,7 +148,7 @@ def baseHarmonyHues (baseHue : Int) (harmony : Harmony) : Array Int :=
   | .Triadic =>
     #[baseHue, normalizeHue (baseHue + 120), normalizeHue (baseHue + 240)]
   | .Analogous =>
-    #[normalizeHue (baseHue - 30), normalizeHue (baseHue - 15), baseHue, normalizeHue (baseHue + 15), normalizeHue (baseHue + 30)]
+    #[normalizeHue ((baseHue : Int) - (30 : Int)), normalizeHue ((baseHue : Int) - (15 : Int)), baseHue, normalizeHue (baseHue + 15), normalizeHue (baseHue + 30)]
   | .SplitComplement =>
     #[baseHue, normalizeHue (baseHue + 150), normalizeHue (baseHue + 210)]
   | .Square =>
@@ -159,15 +159,15 @@ def baseHarmonyHues (baseHue : Int) (harmony : Harmony) : Array Int :=
 def allHarmonyHues (baseHue : Int) (harmony : Harmony) : Array Int :=
   match harmony with
   | .Analogous =>
-    #[normalizeHue (baseHue - 30), normalizeHue (baseHue - 15), baseHue, normalizeHue (baseHue + 15), normalizeHue (baseHue + 30)]
+    #[normalizeHue ((baseHue : Int) - (30 : Int)), normalizeHue ((baseHue : Int) - (15 : Int)), baseHue, normalizeHue (baseHue + 15), normalizeHue (baseHue + 30)]
   | .Square =>
     #[baseHue, normalizeHue (baseHue + 90), normalizeHue (baseHue + 180), normalizeHue (baseHue + 270), normalizeHue (baseHue + 45)]
   | .Triadic =>
-    #[baseHue, normalizeHue (baseHue + 120), normalizeHue (baseHue + 240), normalizeHue (baseHue + 35), normalizeHue (baseHue + 120 - 35)]
+    #[baseHue, normalizeHue (baseHue + 120), normalizeHue (baseHue + 240), normalizeHue (baseHue + 35), normalizeHue ((baseHue + 120 : Int) - (35 : Int))]
   | .SplitComplement =>
-    #[baseHue, normalizeHue (baseHue + 150), normalizeHue (baseHue + 210), normalizeHue (baseHue + 35), normalizeHue (baseHue + 150 - 35)]
+    #[baseHue, normalizeHue (baseHue + 150), normalizeHue (baseHue + 210), normalizeHue (baseHue + 35), normalizeHue ((baseHue + 150 : Int) - (35 : Int))]
   | .Complementary =>
-    #[baseHue, normalizeHue (baseHue + 180), normalizeHue (baseHue + 35), normalizeHue (baseHue + 180 + 35), normalizeHue (baseHue - 35)]
+    #[baseHue, normalizeHue (baseHue + 180), normalizeHue (baseHue + 35), normalizeHue (baseHue + 180 + 35), normalizeHue ((baseHue : Int) - (35 : Int))]
   | .Custom =>
     #[]
 
