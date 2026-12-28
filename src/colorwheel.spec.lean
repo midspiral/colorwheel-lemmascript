@@ -1,6 +1,8 @@
 import «colorwheel.types»
 import Mathlib.Tactic
 
+namespace LS.colorwheel
+
 -- ═══ Invariant ═══
 
 def ValidColor (c : Color) : Prop :=
@@ -45,3 +47,5 @@ theorem Pure.randomInRange_le (seed min max : Int) (hs0 : 0 ≤ seed) (hs1 : see
       Int.ediv_le_ediv (by omega) h1
     rw [Int.mul_ediv_cancel_left _ (by omega : (100 : Int) ≠ 0)] at h2
     omega
+
+end LS.colorwheel

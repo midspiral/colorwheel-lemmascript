@@ -6,6 +6,8 @@ import «colorwheel.spec»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.colorwheel
+
 method clamp (x : Int) (min : Int) (max : Int) returns (res : Int)
   requires require_1: (min ≤ max : Prop)
   ensures ensures_1: (res ≥ min : Prop)
@@ -187,3 +189,5 @@ method step (m : Model) (a : Action) returns (res : Model)
 method init  returns (res : Model)
   do
     return Pure.init
+
+end LS.colorwheel

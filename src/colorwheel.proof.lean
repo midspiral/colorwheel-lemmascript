@@ -2,6 +2,8 @@ import «colorwheel.def»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.colorwheel
+
 -- `normalizeHue`/`goldenSLForMood` use `Int.tmod` (JS `%` truncates toward zero),
 -- which `omega`/`grind` don't reason about natively. These bounds let them close.
 attribute [local grind] Int.tmod_lt_of_pos Int.lt_tmod_of_pos
@@ -144,3 +146,5 @@ theorem stepPreservesInv (m : Model) (a : Action) (_h : ModelInv m) :
     ModelInv (Pure.step m a) := by
   unfold Pure.step
   exact normalizeModel_satisfiesInv _
+
+end LS.colorwheel

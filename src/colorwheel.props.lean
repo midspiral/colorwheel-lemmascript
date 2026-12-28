@@ -4,6 +4,8 @@
 -/
 import «colorwheel.proof»
 
+namespace LS.colorwheel
+
 -- ═══ Foundational: idempotence of normalization on valid models ═══
 
 private theorem normalizeHue_idempotent (h : Int) (h0 : 0 ≤ h) (h1 : h < 360) :
@@ -457,3 +459,5 @@ theorem adjustColorCommutes (m : Model) (i j dH1 dS1 dL1 dH2 dS2 dL2 : Int)
     Pure.step (Pure.step m (.AdjustColor i dH1 dS1 dL1)) (.AdjustColor j dH2 dS2 dL2)
     = Pure.step (Pure.step m (.AdjustColor j dH2 dS2 dL2)) (.AdjustColor i dH1 dS1 dL1) := by
   sorry
+
+end LS.colorwheel

@@ -3,6 +3,8 @@
 -/
 import LemmaScript
 
+namespace LS.colorwheel
+
 structure Color where
   h : Int
   s : Int
@@ -314,3 +316,5 @@ def init  : Model :=
   { baseHue := baseHue, mood := mood, harmony := harmony, colors := colors, contrastPair := { fg := 0, bg := 1 }, adjustmentH := 0, adjustmentS := 0, adjustmentL := 0 }
 
 end Pure
+
+end LS.colorwheel
